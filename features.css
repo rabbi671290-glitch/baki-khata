@@ -1,0 +1,50 @@
+/* নতুন ফিচার */
+.bk-row{display:flex;gap:.5rem;align-items:center;justify-content:space-between}
+.bk-col{display:flex;flex-direction:column;gap:.5rem}
+.bk-btn{padding:.45rem .7rem;border-radius:.7rem;background:rgba(148,163,184,.18);font-size:.75rem;font-weight:700;cursor:pointer;text-align:center}
+#bk-tools>.bk-btn,#bk-actions>.bk-btn{flex:1;padding:.65rem .4rem}
+.bk-red{background:#e11d48;color:#fff}
+.bk-in{width:100%;min-width:0;padding:.6rem .75rem;border-radius:.7rem;background:rgba(148,163,184,.18);font-size:.85rem}
+select.bk-in option{color:#0f172a}
+.bk-overlay{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.bk-overlay.hidden{display:none}
+.bk-sheet{width:100%;max-width:28rem;max-height:88vh;overflow:auto;border-radius:1.5rem 1.5rem 0 0;padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;font-size:.85rem}
+@media(min-width:640px){.bk-overlay{align-items:center}.bk-sheet{border-radius:1.5rem}}
+.bk-line{padding:.35rem 0;border-bottom:1px solid rgba(148,163,184,.25)}
+.bk-chips{display:flex;flex-wrap:wrap;gap:.4rem;max-height:8rem;overflow:auto}
+.bk-chip{border:1px solid rgba(148,163,184,.4);border-radius:999px;padding:.35rem .7rem;font-size:.75rem;cursor:pointer}
+.bk-box{border:1px solid rgba(148,163,184,.4);border-radius:.75rem;padding:.6rem;font-size:.75rem}
+.bk-box>*+*{margin-top:.4rem}
+.bk-adv{display:inline-block;padding:.25rem .6rem;border-radius:.5rem;background:#059669;color:#fff;font-size:.75rem;font-weight:700}
+.bk-advline{margin-top:.75rem;font-size:.75rem;font-weight:700}
+.bk-alert{width:100%;text-align:left;padding:.7rem .9rem;border-radius:1rem;background:#fffbeb;color:#92400e;border:1px solid #fcd34d;font-size:.75rem;cursor:pointer}
+.dark .bk-alert{background:#451a03;color:#fcd34d;border-color:#92400e}
+.bk-oldest{border-color:#f59e0b!important;box-shadow:0 0 0 2px rgba(245,158,11,.35)}
+.bk-tag{display:block;margin-top:.15rem;font-size:11px;font-weight:700;color:#3b82f6}
+.bk-bar{height:.5rem;border-radius:9px;margin-top:.25rem;overflow:hidden;background:rgba(148,163,184,.25)}
+.bk-bar i{display:block;height:100%;background:#e11d48}
+#modal-tx>div{max-height:92vh;overflow-y:auto}
+#toast{z-index:100}
+#expense-modal,#template-modal,#daily-expense-popup{z-index:60}
+/* পুরনো বিল্ডে যে ক্লাসগুলো ছিল না */
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bg-emerald-500{background:#10b981}.bg-rose-500{background:#f43f5e}
+.h-2{height:.5rem}.overflow-hidden{overflow:hidden}.w-1\/2{width:50%}.max-w-sm{max-width:24rem}
+.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}.font-extrabold{font-weight:800}
+/* PIN লক */
+#bk-lock{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:#0f172a;color:#fff}
+#bk-lock input{width:11rem;text-align:center;letter-spacing:.8rem;font-size:1.8rem;background:#1e293b;border-radius:.8rem;padding:.6rem}
+.bk-locked body>:not(#bk-lock){visibility:hidden}
+@media(max-width:479px){#header-reminder-badge{display:none!important}}
+/* A4 প্রিন্ট */
+#bk-print{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body.bk-printing{background:#fff!important;color:#000!important;padding:0!important;min-height:0}
+  body.bk-printing>:not(#bk-print){display:none!important}
+  body.bk-printing #bk-print{display:block}
+  #bk-print h1{font-size:20pt;font-weight:700}
+  #bk-print table{width:100%;margin-top:10pt;font-size:10pt}
+  #bk-print th,#bk-print td{border:1px solid #999;padding:5pt;text-align:left}
+  #bk-print tr{break-inside:avoid}
+}
